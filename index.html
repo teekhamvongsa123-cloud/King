@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>เป็นเกใช่หรือไม่</title>
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #000;
+    box-sizing: border-box;
+  }
+  .frame {
+    display: inline-block;
+    border: 5px solid #00cc00;
+    border-radius: 15px;
+    padding: 20px;
+    background: white;
+  }
+  img {
+    max-width: 300px;
+    max-height: 300px;
+    width: auto;
+    height: auto;
+    transition: all 0.3s ease;
+  }
+  .btn {
+    font-size: 18px;
+    padding: 10px 20px;
+    margin: 10px;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    transition: 0.3s;
+  }
+  .yes { background-color: #f44; color: black; }
+  .no { background-color: #ccc; }
+  .love {
+    background-color: red;
+    color: white;
+    font-size: 30px !important;
+    padding: 20px 40px;
+  }
+  .message-box {
+    border: 3px dashed #ffff44;
+    padding: 15px;
+    margin-top: 20px;
+    font-size: 20px;
+    background: #ffff66;
+  }
+</style>
+</head>
+<body>
+
+<div class="frame" id="mainFrame">
+  <h1 id="question">เป็นเกใช่นั้ย?</h1>
+  <img id="gif" src="https://media.tenor.com/nehz7t5Hy_UAAAAM/sus-rock.gif" alt="hmm gif">
+  <div id="btnContainer"></div>
+</div>
+
+<script>
+  const gif = document.getElementById('gif');
+  const question = document.getElementById('question');
+  const btnContainer = document.getElementById('btnContainer');
+  let yesBtnSize = 18;
+  let noCount = 0;
+
+  // แก้ตรงนี้เพื่อเปลี่ยนรูปเมื่อกด no
+  let gifs = ["https://media.tenor.com/-0sxz-2EfwcAAAAM/batman-thinking.gif", 
+    "https://media.tenor.com/-0sxz-2EfwcAAAAM/batman-thinking.gif",
+    "https://media1.tenor.com/m/f6ts3WWJa-8AAAAC/funny-cats-funny.gif",
+    "https://media.tenor.com/8Dq_C8Zyll0AAAAM/suspicious-look-arnold-jackson.gif",
+    "https://media.tenor.com/erjWKt2RLw4AAAAM/jim-carrey-dumb-and-dumber.gif",
+    "https://media1.tenor.com/m/NpxX43CMKcsAAAAC/omni-man-omni-man-are-you-sure.gif"
+  ]
+
+  function initButtons() {
+    btnContainer.innerHTML = `
+      <button class="btn yes" id="yesBtn">Yes </button>
+      <button class="btn no" id="noBtn">No </button>
+    `;
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+
+    yesBtn.addEventListener('click', () => yesClick(yesBtn));
+    noBtn.addEventListener('click', () => noClick(yesBtn, noBtn));
+  }
+
+  function resetPage() {
+    noCount = 0;
+    yesBtnSize = 18;
+    question.textContent = "เป็นเกใช่นั้ย";
+    // แก้ตรงนี้เพื่อเปลี่ยนรูปหน้าแรก
+    gif.src = "https://media.tenor.com/nehz7t5Hy_UAAAAM/sus-rock.gif";
+    initButtons();
+  }
+
+  function yesClick(yesBtn) {
+    // แก้ตรงนี้เพื่อเปลี่ยนรูปเมื่อกด yes
+    gif.src = "https://media.tenor.com/sxF0fzCMVo0AAAAM/thats-it-happy.gif";
+    question.textContent = "กูว่าแล้วไอ้ควย";
+    btnContainer.innerHTML = `<button class="btn" id="homeBtn">Home 🏠</button>`;
+    document.getElementById('homeBtn').addEventListener('click', resetPage);
+  }
+
+  function noClick(yesBtn, noBtn) {
+    yesBtnSize += 10;
+    yesBtn.style.fontSize = yesBtnSize + 'px';
+    noCount++;
+    gif.src = gifs[noCount]
+    if (noCount >= 5) {
+      noBtn.remove();
+      yesBtn.textContent = "ใช่";
+      yesBtn.classList.add('ใช่');
+      yesBtn.onclick = () => {
+        // แก้ตรงนี้เพื่อเปลี่ยนรูปเมื่อกด love
+        gif.src = "https://media.tenor.com/sxF0fzCMVo0AAAAM/thats-it-happy.gif";
+        question.innerHTML = `<div class="message-box">นั้นไงกูว่าแล้ว</div>`;
+        btnContainer.innerHTML = `<button class="btn" id="homeBtn">Home 🏠</button>`;
+        document.getElementById('homeBtn').addEventListener('click', resetPage);
+      };
+    }
+  }
+
+  resetPage();
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
